@@ -33,7 +33,9 @@ def test_健康():
 def test_空桩数量():
     c = TestClient(app)
     r = c.get("/api/总览")
-    assert len(r.json()["空桩"]) >= 22
+    assert len(r.json()["空桩"]) >= 21
+    # 对端离线拒切已落地，不再挂空桩名。
+    assert "对端离线拒切" not in r.json()["空桩"]
 
 
 def test_零一主链迁成核():

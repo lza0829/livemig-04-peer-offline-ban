@@ -53,14 +53,82 @@ def 追赶一轮(body: 程号体 = 程号体()):
     return service.追赶一轮(body.程号)
 
 
+class 开窗体(BaseModel):
+    程号: str | None = None
+    半写: bool = False
+    强切: bool = False
+
+
+class 心跳体(BaseModel):
+    对端号: str = "宿乙"
+
+
+class 窗号体(BaseModel):
+    窗号: str
+
+
+class 证号体(BaseModel):
+    证号: str | None = None
+
+
 @api.post("/开窗切轨")
-def 开窗切轨(body: 程号体 = 程号体()):
-    return service.开窗切轨(body.程号)
+def 开窗切轨(body: 开窗体 = 开窗体()):
+    return service.开窗切轨(body.程号, 半写=body.半写, 强切=body.强切)
 
 
 @api.post("/对端认领起卷")
 def 对端认领起卷(body: 程号体 = 程号体()):
     return service.对端认领起卷(body.程号)
+
+
+@api.get("/心跳档")
+def 心跳档(对端号: str = "宿乙"):
+    return service.心跳档(对端号)
+
+
+@api.post("/断心跳")
+def 断心跳(body: 心跳体 = 心跳体()):
+    return service.断心跳(body.对端号)
+
+
+@api.post("/复心跳")
+def 复心跳(body: 心跳体 = 心跳体()):
+    return service.复心跳(body.对端号)
+
+
+@api.post("/关窗")
+def 关窗(body: 窗号体):
+    return service.关窗(body.窗号)
+
+
+@api.post("/抽拒证")
+def 抽拒证(body: 证号体):
+    return service.抽拒证(body.证号 or "")
+
+
+@api.post("/清半写")
+def 清半写(body: 证号体 = 证号体()):
+    return service.清半写(body.证号)
+
+
+@api.get("/导出拒证")
+def 导出拒证():
+    return service.导出拒证()
+
+
+@api.get("/断拍导出")
+def 断拍导出():
+    return service.断拍导出()
+
+
+@api.get("/对端对拍")
+def 对端对拍(对端号: str = "宿乙"):
+    return service.对端对拍(对端号)
+
+
+@api.get("/查账")
+def 查账():
+    return service.查账()
 
 
 @api.post("/零一主链")
